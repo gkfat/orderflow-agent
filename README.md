@@ -38,3 +38,14 @@ TEST_DATABASE_URL=postgres://.../orderflow_test pnpm test  # 加上 Postgres 整
 ```
 
 整合測試需要已 migrate + seed 的獨立資料庫。
+
+## 評估
+
+```bash
+pnpm eval            # 跑 eval/dataset.json 全部案例（會呼叫 OpenAI）
+pnpm eval C01 C08    # 只跑指定案例（不覆寫報告）
+```
+
+- 資料集：`eval/dataset.json`（32 封模擬詢價信＋人工標準答案）
+- 自動報告：`eval/REPORT.md`（每次完整執行覆寫）；原始紀錄：`eval/runs/`（不進版控）
+- 3 次執行的整理與失敗分析：`eval/FINDINGS.md`

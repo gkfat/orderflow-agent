@@ -13,7 +13,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file=.env scripts/seed.ts",
-    "eval": "node --env-file=.env scripts/eval.ts"
+    "eval": "node --env-file=.env --import ./scripts/lib/registerResolver.mjs scripts/eval.ts"
   },
   "packageManager": "pnpm@9.15.2",
   "engines": {
