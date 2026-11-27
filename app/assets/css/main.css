@@ -1,0 +1,113 @@
+/*
+ * Orderflow visual system — "paper forms & approval seals".
+ * Palette: form ink navy, carbon-copy blue paper, printed rule lines; seal red is reserved for approval stamps.
+ */
+:root {
+    --of-ink: #1b2a4a;
+    --of-ink-soft: #4b5a76;
+    --of-ink-faint: #7a879e;
+    --of-paper: #eef2f7;
+    --of-sheet: #ffffff;
+    --of-rule: #c8d3e1;
+    --of-rule-faint: #e2e8f0;
+    --of-seal: #c2272d;
+    --of-chart: #2f5d9e;
+    --of-chart-hover: #4a78b8;
+
+    --of-font-display: 'Archivo', 'Noto Sans TC', system-ui, sans-serif;
+    --of-font-body: 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --of-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+    --of-radius: 6px;
+}
+
+html,
+body,
+.v-application {
+    font-family: var(--of-font-body);
+    color: var(--of-ink);
+}
+
+.v-application {
+    background: var(--of-paper) !important;
+}
+
+/* Display type: expanded, tight, used for page titles and big figures only */
+.of-display {
+    font-family: var(--of-font-display);
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.of-page-title {
+    font-family: var(--of-font-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+/* Printed-form field label: small, spaced, sits above the value */
+.of-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--of-ink-faint);
+}
+
+/* Part numbers, quote numbers, amounts: typed on the form */
+.of-mono {
+    font-family: var(--of-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+
+.of-muted {
+    color: var(--of-ink-soft);
+}
+
+/* Cards read as sheets of paper on the desk: flat, printed rule border */
+.v-card.v-card--variant-outlined {
+    border-color: var(--of-rule) !important;
+    background: var(--of-sheet);
+    border-radius: var(--of-radius);
+}
+
+.v-table {
+    --v-border-color: 200, 211, 225;
+    font-variant-numeric: tabular-nums;
+}
+
+.v-table > .v-table__wrapper > table > thead > tr > th {
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em;
+    color: var(--of-ink-faint) !important;
+    background: #f7f9fc;
+}
+
+:focus-visible {
+    outline: 2px solid var(--of-chart);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Smooth in-page anchor scrolling, unless the user asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "framework": "nuxtjs",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, must-revalidate" }
+      ]
+    }
+  ]
+}
